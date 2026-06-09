@@ -18,7 +18,7 @@ occur. Examples have been provided by David Scherfgen, notably:
 distribute_over_tranches('(concat('v, i) :: i), i, 10000, 16)$
 which under the hood affect the global variable $values, so at the end
 one gets length($values) different from 10000. The problem is that special
-variables with global extent are not bound in thread local storage, but
+variables with global scope are not bound in thread local storage, but
 can be read and modified independently by all threads. But they are not
 protected by a mutex.
 
