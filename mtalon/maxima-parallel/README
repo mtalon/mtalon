@@ -11,7 +11,16 @@ several possible error situations.
 
 Finally "distribute_over_tranches_thread.lisp" is another way to
 achieve the same parallelism, using threads in just one Unix
-process. Here we use the sbcl threading support.
+process. Here we use the sbcl threading support. For sufficiently
+independent computations one may expect to get correct behaviour.
+However if threads modify the internal state of maxima chaos can
+occur. Examples have been provided by David Scherfgen, notably:
+distribute_over_tranches('(concat('v, i) :: i), i, 10000, 16)$
+which under the hood affect the global variable $values, so at the end
+one gets length($values) different from 10000. The problem is that special
+variables with global extent are not bound in thread local storage, but
+can be read and modified independently by all threads. But they are not
+protected by a mutex.
 
 Both versions run the examples in R. Dodier folder with the same
 result as his one. These examples show that it is possible to run long
